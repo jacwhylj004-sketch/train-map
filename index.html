@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Train Map</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https: data: blob:">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="tab-trip">
+<div id="map"></div>
+<div id="map-btns">
+  <button class="fab small" data-act="map-grow" id="map-grow" aria-label="Bigger map"></button>
+  <button class="fab small" data-act="locate" id="locate" aria-label="Show where I am"></button>
+  <button class="fab small" data-act="fit" id="fit" aria-label="Show the whole journey"></button>
+</div>
+
+<main id="trip" aria-live="polite"></main>
+
+<section id="page" hidden>
+  <header><h1 id="page-title"></h1></header>
+  <div id="page-body"></div>
+</section>
+
+<div id="sheet" hidden>
+  <div id="sheet-head"><div class="grow"><h2 id="sheet-title"></h2><span id="sheet-sub" class="muted small"></span></div><button class="icon-btn" data-act="sheet-close" aria-label="Close" id="sheet-x"></button></div>
+  <div id="sheet-body"></div>
+</div>
+
+<nav id="nav">
+  <button class="tab" data-tab="trip"><span class="ind" data-icon="train"></span>Journey</button>
+  <button class="tab" data-tab="plan"><span class="ind" data-icon="route"></span>Plan</button>
+  <button class="tab" data-tab="map"><span class="ind" data-icon="map"></span>Map</button>
+  <button class="tab" data-tab="settings"><span class="ind" data-icon="settings"><i class="dot" id="update-dot" hidden></i></span>Settings</button>
+</nav>
+
+<div id="toast" role="status" hidden></div>
+<div id="dialog" hidden><div class="box" role="dialog" aria-modal="true"></div></div>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script src="js/stations.js"></script>
+<script src="js/core.js"></script>
+<script src="js/tiles.js"></script>
+<script src="js/sources.js"></script>
+<script src="js/journeys.js"></script>
+<script src="js/update.js"></script>
+<script src="js/map.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
